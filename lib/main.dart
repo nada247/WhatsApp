@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:whatsapp/pages/chat_page.dart';
 import 'package:whatsapp/pages/home_page.dart';
+import 'package:whatsapp/pages/settings_page.dart';
 
 void main(){
   runApp(MyApp());
@@ -22,8 +24,7 @@ class MyApp extends StatelessWidget {
       ),
       routes: {
         "/":(context) => HomePage(),
-        // "SettingsPage":(context) =>SettingsPage(),
-        // "ChatPage":(context) =>ChatPage(),
+        "SettingsPage":(context) =>SettingsPage(),
 
       },
     );

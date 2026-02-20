@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:whatsapp/pages/settings_page.dart';
+import 'package:whatsapp/widgets/calls_widget.dart';
 import 'package:whatsapp/widgets/chat_widget.dart';
 import 'package:whatsapp/widgets/status_widget.dart';
 
@@ -27,6 +29,11 @@ class HomePage extends StatelessWidget {
               ),
 
               PopupMenuButton(
+                onSelected: (value) {
+                  if(value==5){
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=> SettingsPage()));
+                  }
+                },
                 elevation: 10,
                 color: Colors.white,
                 padding: EdgeInsets.symmetric(vertical: 20),
@@ -95,16 +102,17 @@ class HomePage extends StatelessWidget {
                   tabAlignment: TabAlignment.start,
                   labelColor: Colors.white,
                   unselectedLabelColor: Colors.white70,
-                  dividerColor: Colors.black,
+                  dividerColor: Colors.teal[800],
 
                   labelStyle: TextStyle(
                       fontSize: 19 ,fontWeight: FontWeight.bold),
-                  tabs:[Tab(
-                    icon: Icon(Icons.camera_alt ,),
-                  ),
+                  tabs:[
+                    //1
+                    Tab( icon: Icon(Icons.camera_alt ,),),
 
+                    //2
                     Container(
-                      width: 80,
+                      width: 75,
                       child: Tab(
                         child: Row(
                           children: [
@@ -126,9 +134,11 @@ class HomePage extends StatelessWidget {
                       ),
                     ),
 
+                    //3
                     Container(width: 70, child: Text("Status" ,),) ,
-                    Container(width: 70, child: Text("Calls",),
-                    ),
+
+                    //4
+                    Container(width: 70, child: Text("Calls",),),
                   ]
               ),
             ),
@@ -143,10 +153,16 @@ class HomePage extends StatelessWidget {
                   //status
                   StatusWidget(),
                   //calls
-                  Container(),
+                  CallsWidget(),
             ]))
 
           ],
+        ),
+        
+        floatingActionButton: FloatingActionButton(
+            onPressed: (){} , 
+        backgroundColor: Colors.teal[800],
+          child: Icon(Icons.message , color: Colors.white,),
         ),
 
       ),
